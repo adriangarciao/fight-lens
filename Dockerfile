@@ -1,6 +1,7 @@
-# FightLens API. Build from the REPO ROOT so data/artifacts/ is in the build context:
-#   docker build -f backend/Dockerfile -t fightlens-api .
-# railway.toml at the repo root already points Railway here.
+# FightLens API. Lives at the repo root so data/artifacts/ is in the build context:
+#   docker build -t fightlens-api .
+# Keep it here, named exactly "Dockerfile": Railway only auto-detects a root Dockerfile and
+# otherwise falls back to Railpack, which can't build this repo.
 FROM python:3.12-slim
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv

@@ -1,11 +1,15 @@
 <#
 .SYNOPSIS
-  Scheduled FightLens job: fetch new data, import it, score finished bouts, predict new ones.
+  Refresh the local FightLens data: fetch new data, import it, score finished bouts, predict new ones.
 
 .DESCRIPTION
   Wraps `fightlens refresh` (which never retrains). Ensures the Postgres container is up first
-  and writes a dated log to data/logs so failures leave a trace. Register it with
-  scripts/register-refresh-task.ps1.
+  and writes a dated log to data/logs so failures leave a trace. Run it by hand
+  from the repo root whenever you want fresh local data:
+
+    powershell -ExecutionPolicy Bypass -File scripts/refresh.ps1
+
+  To run it on a daily schedule instead, use scripts/register-refresh-task.ps1.
 #>
 # Exit codes are checked explicitly below. "Stop" would make Windows PowerShell 5.1 treat any
 # native stderr output (docker and uv print progress there) as a terminating error.
