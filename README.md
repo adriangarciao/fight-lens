@@ -89,7 +89,7 @@ GitHub Actions (daily) ── fightlens refresh ──────────�
 ```
 
 - **Frontend:** Vercel serves the static build. `frontend/vercel.json` proxies `/api/*` to the API on the same origin, so the browser doesn't need CORS, and sends every other path to `index.html` so links to any page work.
-- **API:** `backend/Dockerfile` (configured in `railway.toml`) runs migrations on startup and serves FastAPI. The active model bundle is committed under `data/artifacts/` and built into the image.
+- **API:** the root `Dockerfile` runs migrations on startup and serves FastAPI. The active model bundle is committed under `data/artifacts/` and built into the image.
 - **Daily refresh:** [`refresh.yml`](.github/workflows/refresh.yml) runs `fightlens refresh` against production. It fetches new data, imports results, scores finished fights and predicts newly scheduled ones. It never retrains.
 
 ---
@@ -161,7 +161,7 @@ Interactive docs are served at `/docs` when the API is running.
 <details>
 <summary><strong>Deploying</strong></summary>
 
-- **Railway API service:** leave Root Directory empty and use the Dockerfile builder (`railway.toml` points to `backend/Dockerfile`). Set:
+- **Railway API service:** leave Root Directory empty so Railway finds the root `Dockerfile` (without one it falls back to Railpack, which fails). Set the healthcheck path to `/api/health` in the service settings, because Railway stops reading `railway.toml` on 2027-01-01. Set these variables:
   ```
   FIGHTLENS_DATABASE_URL=postgresql+psycopg://${{Postgres.PGUSER}}:${{Postgres.PGPASSWORD}}@${{Postgres.PGHOST}}:${{Postgres.PGPORT}}/${{Postgres.PGDATABASE}}
   PORT=8000
